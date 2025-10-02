@@ -829,9 +829,9 @@ export function makeCameraOptions(camera: VcCamera, ellipsoid?: Cesium.Ellipsoid
     destination = makeCartesian3(position!, ellipsoid) as Cesium.Cartesian3
     if ((hasOwn(position!, 'lng') && hasOwn(position!, 'lat')) || isArray(position)) {
       orientation = {
-        heading: CesiumMath.toRadians(defaultValue(camera.heading, 360)),
-        pitch: CesiumMath.toRadians(defaultValue(camera.pitch, -90)),
-        roll: CesiumMath.toRadians(defaultValue(camera.roll, 0))
+        heading: CesiumMath.toRadians(camera.heading, 360),
+        pitch: CesiumMath.toRadians(camera.pitch, -90),
+        roll: CesiumMath.toRadians(camera.roll, 0)
       }
     } else {
       orientation = {
